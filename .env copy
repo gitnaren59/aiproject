@@ -1,0 +1,56 @@
+
+# APPLICATION
+APP_NAME=AI Project Intelligence
+APP_ENV=development
+APP_VERSION=1.0.0
+DEBUG=true
+API_V1_PREFIX=/api/v1
+
+# POSTGRESQL
+##DATABASE_URL=postgresql+psycopg://postgres:YOUR_PASSWORD@localhost:5432/ai_project_intelligence
+DATABASE_URL=mysql+pymysql://root:@127.0.0.1:3306/aiproject?charset=utf8mb4
+
+# LOCAL OLLAMA
+OLLAMA_BASE_URL=http://localhost:11434
+OLLAMA_MODEL=llama3.2:3b
+
+# LOCAL EMBEDDING MODEL
+EMBEDDING_MODEL=./models/all-MiniLM-L6-v2
+EMBEDDING_OFFLINE=true
+
+# QDRANT
+QDRANT_URL=http://localhost:6333
+QDRANT_COLLECTION=portfolio_knowledge
+
+# REDIS
+REDIS_URL=redis://localhost:6379/0
+
+# FREELANCER
+FREELANCER_API_BASE_URL=
+FREELANCER_API_KEY=
+
+# EMAIL
+EMAIL_ENABLED=true
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=narendra.panwar2025@gmail.com
+SMTP_PASSWORD=wrckudstbazeaabe
+EMAIL_FROM=Narendra
+EMAIL_TO=fastwebsoft@gmail.com
+
+# WHATSAPP
+WHATSAPP_ENABLED=false
+WHATSAPP_API_BASE_URL=https://graph.facebook.com
+WHATSAPP_API_VERSION=
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_RECIPIENT_NUMBER=
+
+FREELANCER_FETCH_MODE=MOCK
+FREELANCER_OAUTH_TOKEN=d43hPiO61yxKJHGd6YsxoeSbVzCdbN
+FREELANCER_API_URL=https://www.freelancer.com
+FREELANCER_ENABLED=false
+FREELANCER_SEARCH_KEYWORDS=Accounting,Accounting Software,Inventory,Inventory Management,Web Application,Python,FastAPI,Artificial Intelligence,AI,AI Chatbot,ERP,CRM
+FREELANCER_PROJECT_LIMIT=10
+# Mock JSON file
+FREELANCER_MOCK_JSON=tests/fixtures/freelancer_projects.json

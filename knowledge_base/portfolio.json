@@ -1,0 +1,45 @@
+
+{
+  "projects": [
+    {
+      "id": "inventory-001",
+      "name": "Inventory Management System",
+      "category": "Inventory",
+      "description": "Inventory management system developed using Python, FastAPI and PostgreSQL.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "skills": [
+        "Inventory Management",
+        "REST API",
+        "Database Design"
+      ],
+      "features": [
+        "Product Management",
+        "Stock Tracking",
+        "Inventory Reports"
+      ]
+    },
+    {
+      "id": "accounting-001",
+      "name": "Accounting Management System",
+      "category": "Accounting",
+      "description": "Accounting software for managing financial transactions and reports.",
+      "technologies": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "skills": [
+        "Accounting",
+        "Financial Reporting",
+        "Database Design"
+      ],
+      "features": [
+        "Transaction Management",
+        "Financial Reports"
+      ]
+    }
+  ]
+}
