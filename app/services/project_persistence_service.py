@@ -20,7 +20,7 @@ class ProjectPersistenceService:
     ) -> dict:
 
         try:
-            # Step 1: Analyze project using Phase 4.
+            # STEP 1: Run AI analysis only once.
             result = project_intelligence.analyze(
                 project_title=project_data["title"],
                 project_description=project_data["description"],
@@ -29,20 +29,20 @@ class ProjectPersistenceService:
                 )
             )
 
-            # Step 2: Save project details.
+            # STEP 2: Save project details.
             project = repository.create_or_update_project(
                 db,
                 project_data
             )
 
-            # Step 3: Save analysis results.
+            # STEP 3: Save AI analysis.
             repository.save_project_analysis(
                 db,
                 project.id,
                 result
             )
 
-            # Step 4: Commit database transaction.
+            # STEP 4: Commit project and analysis.
             db.commit()
 
             return {
@@ -64,7 +64,6 @@ class ProjectPersistenceService:
             logger.exception("Project persistence failed")
             raise
 
-
     def generate_and_save_proposal(
         self,
         db: Session,
@@ -72,34 +71,54 @@ class ProjectPersistenceService:
     ) -> dict:
 
         try:
-            # Step 1: Find project.
-            project = repository.get_project_by_id(db, project_id)
+            # STEP 1: Load project and saved analysis.
+            project = repository.get_project_by_id(
+                db,
+                project_id
+            )
 
             if project is None:
-                raise ValueError(f"Project {project_id} not found.")
+                raise ValueError(
+                    f"Project {project_id} not found."
+                )
 
-            # Step 2: Generate AI proposal.
+            if project.analysis is None:
+                raise ValueError(
+                    f"Saved analysis not found for project {project_id}."
+                )
+
+            # STEP 2: Reconstruct analysis from database.
+            saved_analysis = {
+                "analysis": project.analysis.analysis,
+                "skill_matching": project.analysis.skill_matching,
+                "suitability": project.analysis.suitability,
+                "portfolio_projects": project.analysis.portfolio_projects
+            }
+
+            # STEP 3: Generate proposal using saved analysis.
+            # No second project_intelligence.analyze() call.
             result = proposal_generator.generate_proposal(
                 project_title=project.title,
                 project_description=project.description,
-                budget=project.budget
+                budget=project.budget,
+                analysis_result=saved_analysis
             )
 
-            # Step 3: Save proposal draft.
+            # STEP 4: Save proposal draft.
             proposal = repository.save_proposal(
                 db,
                 project.id,
                 result
             )
 
-            # Keep values before committing.
+            # Keep values before commit.
             proposal_id = proposal.id
             proposal_text = proposal.proposal_text
             project_title = project.title
             project_url = project.project_url
             project_budget = project.budget
 
-            # Step 4: Commit database first.
+            # STEP 5: Commit proposal before email.
             db.commit()
 
         except Exception:
@@ -107,7 +126,7 @@ class ProjectPersistenceService:
             logger.exception("Proposal persistence failed")
             raise
 
-        # Step 5: Send email after successful database commit.
+        # STEP 6: Send notification after database commit.
         try:
             email_result = (
                 email_notification_service.send_proposal_notification(
@@ -120,7 +139,9 @@ class ProjectPersistenceService:
             )
 
         except Exception as exc:
-            logger.exception("Proposal saved, but email failed")
+            logger.exception(
+                "Proposal saved, but email notification failed."
+            )
 
             email_result = {
                 "success": False,

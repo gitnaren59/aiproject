@@ -4,7 +4,6 @@ from pathlib import Path
 from string import Template
 
 from app.ai.ollama_client import ollama_client
-from app.services.project_intelligence import project_intelligence
 
 logger = logging.getLogger(__name__)
 
@@ -54,14 +53,38 @@ class ProposalGenerator:
         self,
         project_title: str,
         project_description: str,
+        analysis_result: dict,
         budget: str = "Not specified"
     ) -> dict:
+        """
+        Generate proposal using previously saved AI analysis.
 
-        intelligence_result = project_intelligence.analyze(
-            project_title=project_title,
-            project_description=project_description,
-            budget=budget
-        )
+        IMPORTANT:
+        This method does not call project_intelligence.analyze().
+        It reuses the analysis provided by the persistence service.
+        """
+
+        if not analysis_result:
+            raise ValueError(
+                "Saved project analysis is required to generate proposal."
+            )
+
+        required_keys = [
+            "analysis",
+            "skill_matching",
+            "suitability",
+            "portfolio_projects"
+        ]
+
+        missing_keys = [
+            key for key in required_keys
+            if key not in analysis_result
+        ]
+
+        if missing_keys:
+            raise ValueError(
+                f"Saved analysis is missing fields: {missing_keys}"
+            )
 
         project_details = (
             f"Title: {project_title}\n"
@@ -69,10 +92,10 @@ class ProposalGenerator:
             f"Budget: {budget}"
         )
 
-        analysis = intelligence_result["analysis"]
-        skill_matching = intelligence_result["skill_matching"]
-        suitability = intelligence_result["suitability"]
-        portfolio_projects = intelligence_result["portfolio_projects"]
+        analysis = analysis_result["analysis"]
+        skill_matching = analysis_result["skill_matching"]
+        suitability = analysis_result["suitability"]
+        portfolio_projects = analysis_result["portfolio_projects"]
 
         template = self.load_prompt_template()
 
@@ -98,6 +121,11 @@ class ProposalGenerator:
         )
 
         proposal = self.validate_proposal(raw_proposal)
+
+        logger.info(
+            "Proposal generated using saved analysis for: %s",
+            project_title
+        )
 
         return {
             "project_title": project_title,

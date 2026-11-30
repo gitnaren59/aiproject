@@ -36,13 +36,14 @@ class Settings(BaseSettings):
     FREELANCER_API_KEY: str = ""
 
     # Email notification settings
+    # Email notification settings
     EMAIL_ENABLED: bool = True
     SMTP_HOST: str = "smtp.gmail.com"
     SMTP_PORT: int = 587
-    SMTP_USERNAME: str = "narendra.panwar2025@gmail.com"
-    SMTP_PASSWORD: str = "wrckudstbazeaabe"
-    EMAIL_FROM: str = "Narendra Singh"
-    NOTIFICATION_EMAIL: str = "fastwebsoft@gmail.com"
+    SMTP_USERNAME: str = "xxxx.xxxx@gmail.com"
+    SMTP_PASSWORD: str = "xxxxxxxxxxxxxxxxxxx"
+    EMAIL_FROM: str = "xxxxx xxxx"
+    NOTIFICATION_EMAIL: str = "xxxx"
 
     # WhatsApp notification settings
     WHATSAPP_ENABLED: bool = False
@@ -53,7 +54,7 @@ class Settings(BaseSettings):
 
     
     FREELANCER_FETCH_MODE: str = "MOCK"
-    FREELANCER_OAUTH_TOKEN: str = "d43hPiO61yxKJHGd6YsxoeSbVzCdbN"
+    FREELANCER_OAUTH_TOKEN: str = ""
     FREELANCER_API_URL: str = "https://www.freelancer.com"
     FREELANCER_ENABLED: bool = False
     FREELANCER_SEARCH_KEYWORDS: str = "Accounting,Accounting Software,Inventory,Inventory Management,Web Application,Python,FastAPI,Artificial Intelligence,AI,AI Chatbot,ERP,CRM"
